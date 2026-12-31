@@ -24,4 +24,4 @@ Keep the service local. Only analyze media you have permission to use. Never com
 
 ## License
 
-Apache-2.0 for project source, subject to maintainer approval before public release. Third-party dependencies and model weights are separately licensed. No media, model weights or third-party binaries are bundled.
+Project source is licensed under Apache-2.0; see LICENSE. Third-party dependencies and model weights are separately licensed. No media, model weights or third-party binaries are bundled.
