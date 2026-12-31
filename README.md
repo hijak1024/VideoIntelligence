@@ -16,7 +16,7 @@ Full inference requires `requirements-full.txt`, local Ollama and compatible mod
 
 ## Validation
 
-29 core tests and 6 subtests passed in the Linux review environment; one MCP test was skipped. MCP and GPU inference are maintainer-confirmed, not independently reproduced for this exact package. Synthetic sampling results in `SYNTHETIC_BENCHMARK.json` measure frame selection, not real-world accuracy or GPU savings. CI configuration is included but not yet run remotely.
+GitHub Actions passed on Windows and Linux with Python 3.11: 28 tests and 6 subtests passed on each, including MCP protocol integration. Two audio tests were skipped on the hosted runners without FFmpeg; the earlier local synthetic audio tests passed. Local GPU inference is maintainer-confirmed, not independently reproduced on GitHub. Synthetic sampling results in `SYNTHETIC_BENCHMARK.json` measure frame selection, not real-world accuracy or GPU savings. See the [CI results](https://github.com/hijak1024/VideoIntelligence/actions/runs/52997533206).
 
 ## Privacy and security
 
