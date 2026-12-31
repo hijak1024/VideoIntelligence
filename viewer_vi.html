@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VideoIntelligence | Evidence review</title>
+<style>
+body{margin:auto;max-width:960px;padding:1rem;font:16px/1.55 system-ui;color:#183347;background:#f4f7fa}
+header{position:sticky;top:0;background:#f4f7fa;padding:.7rem 0;border-bottom:2px solid #237868}
+input,select,button{font:inherit;padding:.4rem;margin:.2rem;border:1px solid #91a6b8;border-radius:5px;background:white}
+button:enabled,summary{cursor:pointer} article{padding:1rem;margin:.6rem 0;background:white;border-radius:8px;overflow-wrap:anywhere}
+strong{color:#146559}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}p{margin:.4rem 0}
+</style>
+<h1>Evidence review</h1><p id="notice"></p><details><summary>Sources and limitations</summary><pre id="meta"></pre></details>
+<header><input type="search" id="query" placeholder="Search evidence" aria-label="Search evidence">
+<select id="kind" aria-label="Evidence type"><option value="">All types</option></select>
+<button id="prev">Previous</button><button id="next">Next</button> <output id="count"></output></header>
+<main id="rows"></main>
+<script type="application/json" id="payload"><!--DATA--></script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const {events,warning,...meta}=JSON.parse(el("payload").textContent);
+el("notice").textContent=warning;
+el("meta").textContent=JSON.stringify(meta,null,2);
+for(const [k,n] of Object.entries(meta.counts)) el("kind").add(new Option(k+" ("+n+")",k));
+const search=events.map(e=>JSON.stringify(e.evidence).toLowerCase());
+let offset=0;
+function put(parent,tag,text){
+ const item=document.createElement(tag); item.textContent=text; parent.append(item); return item;
+}
+function render(start){
+ offset=start;
+ const q=el("query").value.trim().toLowerCase(), type=el("kind").value;
+ const matches=events.filter((e,i)=>(!type||e.kind===type)&&search[i].includes(q));
+ const n=matches.length, end=Math.min(n,start+25);
+ el("count").textContent=n?(start+1)+"-"+end+" of "+n:"No matches";
+ el("prev").disabled=!start; el("next").disabled=end>=n;
+ const rows=el("rows"); rows.replaceChildren();
+ for(const e of matches.slice(start,end)){
+  const a=put(rows,"article",""), d=e.evidence;
+  put(a,"strong",e.start.toFixed(3)+(e.end===e.start?"":" - "+e.end.toFixed(3))+" s   /   "+e.kind+" #"+e.index);
+  put(a,"p",d.text||d.candidate||d.scene||d.description?.scene_description||
+   d.detections?.map(x=>x.text).join(" | ")||(e.kind==="change"?d.before+" → "+d.after:
+   d.frame!=null?"Frame "+d.frame:d.status));
+  const details=put(a,"details",""); put(details,"summary","Evidence fields");
+  put(details,"pre",JSON.stringify(d,null,2));
+ }
+}
+el("query").oninput=el("kind").onchange=()=>render(0);
+el("prev").onclick=()=>render(offset-25); el("next").onclick=()=>render(offset+25);
+render(0);
+</script></html>

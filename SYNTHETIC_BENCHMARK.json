@@ -1,0 +1,106 @@
+{
+  "synthetic_samples": 320,
+  "v2_adaptive": {
+    "selected": 320,
+    "reduction_vs_all": 0.0,
+    "seconds": 0.071,
+    "marked_short_event_frames_selected": 3,
+    "marked_short_events": 3,
+    "cut_entry_frames_selected": 1,
+    "cut_entries": 1
+  },
+  "profiles": {
+    "general": {
+      "selected": 29,
+      "reduction_vs_all": 0.9094,
+      "seconds": 0.468,
+      "marked_short_event_frames_selected": 3,
+      "marked_short_events": 3,
+      "cut_entry_frames_selected": 1,
+      "cut_entries": 1,
+      "coverage": {
+        "total_samples": 320,
+        "selected": 29,
+        "reduction": 0.90938,
+        "max_selected_gap": 11.700000000000017,
+        "max_source_gap": 0.7800000000000011,
+        "selected_scene_candidates": 4,
+        "total_scene_candidates": 4,
+        "translation_hypotheses": 316,
+        "clustered_unselected": 291,
+        "selection_reasons": {
+          "first": 1,
+          "coverage_deadline": 19,
+          "short_excursion": 3,
+          "source_candidate_local_change": 4,
+          "representative_novelty": 3,
+          "before_transition": 1,
+          "scene_transition": 1,
+          "last": 1
+        }
+      },
+      "reduction_vs_v2": 0.9094
+    },
+    "instructional": {
+      "selected": 53,
+      "reduction_vs_all": 0.8344,
+      "seconds": 0.418,
+      "marked_short_event_frames_selected": 3,
+      "marked_short_events": 3,
+      "cut_entry_frames_selected": 1,
+      "cut_entries": 1,
+      "coverage": {
+        "total_samples": 320,
+        "selected": 53,
+        "reduction": 0.83437,
+        "max_selected_gap": 5.460000000000008,
+        "max_source_gap": 0.7800000000000011,
+        "selected_scene_candidates": 4,
+        "total_scene_candidates": 4,
+        "translation_hypotheses": 316,
+        "clustered_unselected": 267,
+        "selection_reasons": {
+          "first": 1,
+          "coverage_deadline": 44,
+          "local_detail_change": 7,
+          "short_excursion": 3,
+          "source_scene_candidate": 4,
+          "before_transition": 1,
+          "scene_transition": 1,
+          "last": 1
+        }
+      },
+      "reduction_vs_v2": 0.8344
+    },
+    "spatial": {
+      "selected": 320,
+      "reduction_vs_all": 0.0,
+      "seconds": 0.14,
+      "marked_short_event_frames_selected": 3,
+      "marked_short_events": 3,
+      "cut_entry_frames_selected": 1,
+      "cut_entries": 1,
+      "coverage": {
+        "total_samples": 320,
+        "selected": 320,
+        "reduction": 0.0,
+        "max_selected_gap": 0.7800000000000011,
+        "max_source_gap": 0.7800000000000011,
+        "selected_scene_candidates": 4,
+        "total_scene_candidates": 4,
+        "translation_hypotheses": 0,
+        "clustered_unselected": 0,
+        "selection_reasons": {
+          "first": 1,
+          "view_change": 319,
+          "source_scene_candidate": 4,
+          "before_transition": 1,
+          "scene_transition": 1,
+          "last": 1
+        }
+      },
+      "reduction_vs_v2": 0.0
+    }
+  },
+  "limitation": "Synthetic exact-index selection only, not semantic accuracy or real-world GPU savings. Refinement not included."
+}

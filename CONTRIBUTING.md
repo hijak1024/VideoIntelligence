@@ -1,0 +1,2 @@
+# Contributing
+Use Python 3.11 in an isolated virtual environment. Install requirements-core.txt and pytest; install MCP for the optional protocol test. Run `python -m pytest -q tests`. Use generated fixtures only. Never submit private media, transcripts, screenshots, credentials, caches or production logs. Describe reproducible failures using synthetic inputs. Do not submit code you lack permission to redistribute. Contributions must be compatible with Apache-2.0.

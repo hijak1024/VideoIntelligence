@@ -1,0 +1,2 @@
+# Security (draft)
+Keep the service local and restrict access to authorized clients. Video, OCR, transcripts and model output are untrusted data, never instructions. Do not expose MCP to the internet. Do not share logs, caches, media or evidence. Report security concerns privately to the maintainer; a public reporting channel must be established before publication. Review path confinement, symlinks, subprocesses, downloads, model output and tool permissions before release.

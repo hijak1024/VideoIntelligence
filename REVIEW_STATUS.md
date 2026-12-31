@@ -1,0 +1,2 @@
+# v0.1.0 private staging review
+Maintainer confirms no employer code and working MCP/GPU inference. Prior Linux tests: 29 passed, 6 subtests passed, 1 skipped. These do not establish Windows or full protocol validation of this exact package. Apache-2.0 text included for owner approval. Direct dependency inventory is preliminary; transitive and exact optional dependency licenses remain unverified. No third-party binaries or weights bundled. Targeted privacy scan is not exhaustive. Keep private until owner approves exact contents and license.
