@@ -16,7 +16,8 @@ from semantic_progress import atomic_json
 def recover(project,out,limit=20,*,all_samples=False,max_calls=20,cache_only=False,plan_only=False,
             adaptive=False,threshold=3.0,max_gap=5.0):
     project=Path(project).resolve();out=Path(out).resolve()
-    if not out.is_relative_to(ROOT/"benchmarks") or out.is_relative_to(project) or out==ROOT/"benchmarks":
+    benchmark_root=(ROOT/"benchmarks").resolve()
+    if not out.is_relative_to(benchmark_root) or out.is_relative_to(project) or out==benchmark_root:
         raise ValueError("Recovery destination must be a dedicated folder under benchmarks")
     source=project/"visual_evidence.json"
     sha=digest(source)
